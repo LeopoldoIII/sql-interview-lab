@@ -21,13 +21,15 @@ A beginner-friendly **Concept Glossary and Testing Playbook** designed for **Dat
 
 ## 📌 Part 1: Relational & Data Modeling Foundations
 
+> **Goal:** Understand how relational tables and Data Warehouses are structured so you can spot broken links, duplicate data, and modeling flaws.
+
 ### 1.1 Keys & Referential Integrity
-| Term | Plain-English Meaning | What QA Checks |
-| :--- | :--- | :--- |
-| **Primary Key (PK)** | A column (or set of columns) that uniquely identifies every row in a table. Cannot be `NULL` or duplicated. | Are there duplicate PKs or `NULL`s in staging/unconstrained tables? |
-| **Foreign Key (FK)** | A column that points to the Primary Key of another table to link them (e.g., `sales.employee_id` → `employees.employee_id`). | Does every FK value actually exist in the parent table? |
-| **Referential Integrity** | The rule that relationships between tables stay valid—you cannot have a child record pointing to a non-existent parent. | Run an **anti-join** (`LEFT JOIN ... WHERE parent.id IS NULL` or `NOT EXISTS`) to find broken links. |
-| **Orphaned Record** | A child row whose Foreign Key points to a parent ID that does not exist (e.g., a sale for `employee_id = 999`). | Flag orphaned rows before they enter the Data Warehouse or break BI reports. |
+| Term | Plain-English Meaning | Objective (Why It Matters) | What QA Checks |
+| :--- | :--- | :--- | :--- |
+| **Primary Key (PK)** | A column (or set of columns) that uniquely identifies every row in a table. Cannot be `NULL` or duplicated. | Prevents duplicate records and gives every row a reliable, unambiguous identifier. | Are there duplicate PKs or `NULL`s in staging/unconstrained tables? |
+| **Foreign Key (FK)** | A column that points to the Primary Key of another table to link them (e.g., `sales.employee_id` → `employees.employee_id`). | Connects related tables without duplicating parent data across every child row. | Does every FK value actually exist in the parent table? |
+| **Referential Integrity** | The rule that relationships between tables stay valid—you cannot have a child record pointing to a non-existent parent. | Guarantees database consistency so joins and BI aggregations never silently drop or miscount data. | Run an **anti-join** (`LEFT JOIN ... WHERE parent.id IS NULL` or `NOT EXISTS`) to find broken links. |
+| **Orphaned Record** | A child row whose Foreign Key points to a parent ID that does not exist (e.g., a sale for `employee_id = 999`). | Identifying orphans prevents corrupt data from entering the Data Warehouse or skewing reports. | Flag orphaned rows before they enter the Data Warehouse or break BI reports. |
 
 ### 1.2 Normalization (1NF, 2NF, 3NF) vs. Denormalization
 **Normalization** is organizing tables to reduce duplicate data and prevent update anomalies:
@@ -48,6 +50,8 @@ Analytical databases often use a **Star Schema**:
 ---
 
 ## 📌 Part 2: ETL / ELT & Data Reconciliation
+
+> **Goal:** Learn how raw data moves from Staging to a Target Data Warehouse and how QA proves no rows were lost, duplicated, or corrupted.
 
 ### 2.1 What is ETL vs. ELT?
 - **ETL (Extract → Transform → Load):** Data is extracted from source systems, cleaned/transformed on an intermediate server or staging area, and loaded into the target Data Warehouse.
@@ -80,6 +84,8 @@ Analytical databases often use a **Star Schema**:
 
 ## 📌 Part 3: Programmable Database Objects (How QA Tests Them)
 
+> **Goal:** Know what Views, Functions, Stored Procedures, and Triggers are designed to do so you can test their inputs, outputs, and side effects.
+
 Understanding **stored procedures, views, triggers, and functions**—what each object does and how QA validates it:
 
 | Object | What It Is | How You Run It | What QA Tests |
@@ -99,6 +105,8 @@ Understanding **stored procedures, views, triggers, and functions**—what each 
 
 ## 📌 Part 4: BI & Reporting Validation (Tableau / Power BI)
 
+> **Goal:** Ensure numbers shown on executive dashboards match the database source of truth down to the exact grain, filter, and decimal.
+
 BI dashboards sit on top of **Views** or **Fact/Dimension tables**. When validating a report against the database:
 1. **Verify the Grain:** Does one row in the SQL query represent the same level of detail as one bar/row in the dashboard (e.g., per department per month)?
 2. **Check `NULL` & Zero Handling:** A common BI bug is dropping departments with 0 sales because an `INNER JOIN` was used instead of a `LEFT JOIN` + `COALESCE(SUM(amount), 0.00)`.
@@ -108,6 +116,8 @@ BI dashboards sit on top of **Views** or **Fact/Dimension tables**. When validat
 ---
 
 ## 📌 Part 5: Performance & Execution Plans
+
+> **Goal:** Read PostgreSQL execution plans to spot slow table scans and verify that indexes and SARGable filters are working.
 
 When a query or ETL job is slow, QA engineers inspect the **Execution Plan** using:
 ```sql
@@ -123,6 +133,8 @@ Key terms to recognize:
 ---
 
 ## 📌 Part 6: QA Automation & Defect Reporting
+
+> **Goal:** Turn manual SQL checks into repeatable automated assertions and document data defects clearly for developers.
 
 ### 6.1 Automated SQL Regression Checks
 In CI/CD or nightly ETL pipelines, SQL checks are automated so they return a clear `PASS` or `FAIL` (non-zero exit code on failure). In PostgreSQL, you can use `DO $$ ... END $$;` blocks with `RAISE EXCEPTION` when an assertion fails, or run queries via `psql -v ON_ERROR_STOP=1` inside a shell/Python script (see [`scripts/run_qa_checks.sh`](../scripts/run_qa_checks.sh)).
