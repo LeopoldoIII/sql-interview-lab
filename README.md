@@ -60,6 +60,7 @@ The curriculum is modularized into independent, step-by-step guides featuring th
 | :--- | :--- | :--- |
 | **SQL (PostgreSQL)** | [Complete SQL Guide](docs/SQL_GUIDE.md) | [`sql_practice.sql`](sql_practice.sql) |
 | **Data QA, ETL & Stored Procedures** | [Data QA & ETL Concept Glossary](docs/DATA_QA_GUIDE.md) | [`qa_practice.sql`](qa_practice.sql) |
+| **Data QA, ETL & BI Testing (Pytest + Playwright)** | [Concepts Guide](docs/DATA_QA_CONCEPTS.md) & [ETL Lab Guide](docs/DATA_QA_ETL_GUIDE.md) | [`sql_data_qa_practice.sql`](sql_data_qa_practice.sql) & [`tests/data_qa/`](tests/data_qa/) |
 | **NoSQL (MongoDB)** | [Complete MongoDB Guide](docs/NOSQL_GUIDE.md) | [`mongo_practice.js`](mongo_practice.js) |
 | **In-Memory Cache (Redis)** | [Complete Redis Guide](docs/REDIS_GUIDE.md) | [`redis_practice.redis`](redis_practice.redis) |
 | **GraphQL Engine** | [Complete GraphQL Guide](docs/GRAPHQL_GUIDE.md) | [`graphql_practice.graphql`](graphql_practice.graphql) |
@@ -179,20 +180,26 @@ docker exec -it cache_interview_redis redis-cli
 ├── docs/
 │   ├── SQL_GUIDE.md           <- Step-by-step SQL guide (Levels 1 to 5 with challenges)
 │   ├── DATA_QA_GUIDE.md       <- Data QA, ETL, Stored Procedures & BI testing glossary
+│   ├── DATA_QA_CONCEPTS.md    <- Zero-to-hero Data QA, ETL, DWH, DB Objects & BI concepts
+│   ├── DATA_QA_ETL_GUIDE.md   <- Hands-on ETL reconciliation, DB object & EXPLAIN lab
 │   ├── NOSQL_GUIDE.md         <- MongoDB guide (Pipelines, arrays, subdocuments, lookup)
 │   ├── REDIS_GUIDE.md         <- Redis guide (Strings, hashes, sets, zsets, TTL)
 │   └── GRAPHQL_GUIDE.md       <- GraphQL guide (Queries, nested relations, mutations)
 ├── sql_init/
 │   ├── 01_schema_and_data.sql <- Automatic PostgreSQL initialization script
-│   └── 02_qa_etl_objects.sql  <- QA & ETL sandbox (Staging, Fact, View, Function, SP, Trigger)
+│   ├── 02_qa_etl_objects.sql  <- QA & ETL sandbox (qa_lab: Staging, Fact, View, Function, SP, Trigger)
+│   └── 02_etl_dwh_and_objects.sql <- Extended DWH Star Schema, SCD2, MV, Triggers & SP (stg/dwh/public)
 ├── scripts/
 │   └── run_qa_checks.sh       <- Automated PostgreSQL QA regression check runner
+├── tests/
+│   └── data_qa/               <- Pytest + psycopg + Playwright Data & BI QA suite
 ├── mongo_init/
 │   └── 01_init_nosql.js       <- Automatic MongoDB initialization script
 ├── redis_init/
 │   └── 01_init.redis          <- Automatic Redis initialization commands
 ├── sql_practice.sql           <- Runnable interactive script with all SQL queries
 ├── qa_practice.sql            <- Progressive Data QA, ETL & Stored Procedure exercises
+├── sql_data_qa_practice.sql   <- Runnable Data QA, ETL & EXPLAIN ANALYZE script
 ├── mongo_practice.js          <- Runnable MongoDB queries script
 ├── redis_practice.redis       <- Runnable Redis CLI commands script
 ├── graphql_practice.graphql   <- Collection of queries for GraphiQL

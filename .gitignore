@@ -31,3 +31,8 @@ test.sql
 tmp/
 scratch/
 *.tmp
+
+# Python & Pytest
+.venv/
+__pycache__/
+.pytest_cache/

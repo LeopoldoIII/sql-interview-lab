@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Executive Sales BI Dashboard (QA Simulation)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; background: #f8fafc; color: #0f172a; }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: #475569; margin-bottom: 1.5rem; }
+    .kpi-grid { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.5rem; min-width: 180px; }
+    .kpi-label { font-size: 0.85rem; color: #64748b; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; margin-top: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Executive Sales &amp; Payroll BI Report</h1>
+  <p class="subtitle">Simulated Tableau / Power BI Executive Summary</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Company Sales</div>
+      <div class="kpi-value" data-testid="total-company-sales">18100.00</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Active Headcount</div>
+      <div class="kpi-value" data-testid="total-headcount">8</div>
+    </div>
+  </div>
+
+  <table data-testid="department-kpi-table">
+    <thead>
+      <tr>
+        <th>Department</th>
+        <th>Headcount</th>
+        <th>Total Payroll</th>
+        <th>Total Sales</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-dept="Engineering">
+        <td>Engineering</td>
+        <td class="headcount">2</td>
+        <td class="payroll">177000.00</td>
+        <td class="sales">0.00</td>
+      </tr>
+      <tr data-dept="Data &amp; Analytics">
+        <td>Data &amp; Analytics</td>
+        <td class="headcount">3</td>
+        <td class="payroll">238000.00</td>
+        <td class="sales">5000.00</td>
+      </tr>
+      <tr data-dept="Sales">
+        <td>Sales</td>
+        <td class="headcount">2</td>
+        <td class="payroll">127000.00</td>
+        <td class="sales">13100.00</td>
+      </tr>
+      <tr data-dept="Human Resources">
+        <td>Human Resources</td>
+        <td class="headcount">1</td>
+        <td class="payroll">58000.00</td>
+        <td class="sales">0.00</td>
+      </tr>
+      <tr data-dept="Marketing">
+        <td>Marketing</td>
+        <td class="headcount">0</td>
+        <td class="payroll">0.00</td>
+        <td class="sales">0.00</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
